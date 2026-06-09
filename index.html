@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraud Shield | The Paranoid Eye</title>
+    <style>
+        /* CSS Reset & Variables */
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-primary: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #334155;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-primary);
+        }
+
+        /* Sections General */
+        section {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            color: var(--accent-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        /* Hero Section */
+        #home {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 70%);
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .hero-tagline {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            font-style: italic;
+            max-width: 800px;
+        }
+
+        .cta-btn {
+            background-color: var(--accent-primary);
+            color: #0f172a;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px var(--accent-glow);
+            background-color: #7dd3fc;
+        }
+
+        /* About Section */
+        #about p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 800px;
+        }
+
+        /* Product Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid #334155;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-primary);
+        }
+
+        .card h3 {
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+
+        .tech-stack {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .tech-pill {
+            background-color: rgba(56, 189, 248, 0.1);
+            color: var(--accent-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 1px solid var(--accent-primary);
+        }
+
+        /* Updates Timeline */
+        .update-item {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #334155;
+        }
+
+        .update-item:last-child {
+            border-bottom: none;
+        }
+
+        .update-date {
+            min-width: 120px;
+            font-weight: bold;
+            color: var(--accent-primary);
+        }
+
+        /* Footer / Contact */
+        footer {
+            background-color: #0b1121;
+            padding: 4rem 5%;
+            text-align: center;
+            border-top: 1px solid #334155;
+        }
+
+        .contact-email {
+            font-size: 1.5rem;
+            color: var(--accent-primary);
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        .contact-email:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* Can be replaced with a hamburger menu in production */
+            }
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            .hero-tagline {
+                font-size: 1.2rem;
+            }
+            .update-item {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#home" class="logo"> Fraud Shield</a>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#product">Product</a></li>
+            <li><a href="#use-cases">Use Cases</a></li>
+            <li><a href="#updates">Updates</a></li>
+            <li><a href="#team">Team</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home">
+        <h1 class="hero-title">Fraud Shield</h1>
+        <p class="hero-tagline">“The Paranoid Eye that never blinks against digital threats.”</p>
+        <a href="#product" class="cta-btn">Try the Demo</a>
+    </header>
+
+    <!-- About Us -->
+    <section id="about">
+        <h2>👥 About Us</h2>
+        <p>Founded in December 2025 during IIT Delhi’s eRaksha Hackathon, Fraud Shield is building AI‑powered tools to protect communities from fraud and digital threats. We started from scratch and continue to roll out updates to keep users safe.</p>
+    </section>
+
+    <!-- Product Section -->
+    <section id="product">
+        <h2>🔒 Product – The Paranoid Eye</h2>
+        
+        <h3 style="margin-bottom: 1.5rem; color: var(--text-muted);">Key Features</h3>
+        <div class="features-grid">
+            <div class="card">
+                <h3>⚡ Real-time Detection</h3>
+                <p>Advanced anomaly detection happening instantly as transactions and logins occur.</p>
+            </div>
+            <div class="card">
+                <h3>📄 Document Scanning</h3>
+                <p>Automated fraudulent document and fake ID flagging with high precision.</p>
+            </div>
+            <div class="card">
+                <h3>🛡️ Session Security</h3>
+                <p>Secure sessional updates ensuring user integrity throughout their online journey.</p>
+            </div>
+        </div>
+
+        <h3 style="margin-bottom: 1rem; color: var(--text-muted);">Tech Stack</h3>
+        <div class="tech-stack">
+            <span class="tech-pill">Kotlin</span>
+            <span class="tech-pill">Java</span>
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">TensorFlow Lite</span>
+        </div>
+
+        <div class="card" style="text-align: center; margin-top: 2rem;">
+            <h3>▶️ Demo</h3>
+            <p style="margin-bottom: 1.5rem; color: var(--text-muted);">Watch our prototype in action.</p>
+            <a href="https://drive.google.com/drive/folders/1Fj0QRzuBnDmunnvbWn6lJFhBgD2LMyco" class="cta-btn" style="display: inline-block;">View Google Drive Demo</a>
+        </div>
+    </section>
+
+    <!-- Use Cases -->
+    <section id="use-cases">
+        <h2>📌 Use Cases</h2>
+        <div class="features-grid">
+            <div class="card">
+                <h3>Detect suspicious login attempts</h3>
+                <p style="color: var(--text-muted); margin-top: 0.5rem;">Identify unusual patterns and block unauthorized access before it happens.</p>
+            </div>
+            <div class="card">
+                <h3>Flag fake IDs or documents</h3>
+                <p style="color: var(--text-muted); margin-top: 0.5rem;">Instantly verify user identities during onboarding or sensitive actions.</p>
+            </div>
+            <div class="card">
+                <h3>Protect online transactions</h3>
+                <p style="color: var(--text-muted); margin-top: 0.5rem;">Real-time analysis to prevent financial fraud and secure user assets.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Updates Timeline -->
+    <section id="updates">
+        <h2>📰 Updates</h2>
+        <div class="card">
+            <div class="update-item">
+                <div class="update-date">June 2026</div>
+                <div class="update-content">Added explainability to fraud alerts.</div>
+            </div>
+            <div class="update-item">
+                <div class="update-date">May 2026</div>
+                <div class="update-content">Prototype successfully tested on multiple devices.</div>
+            </div>
+            <div class="update-item">
+                <div class="update-date">Dec 2025</div>
+                <div class="update-content">Built from scratch at IIT Delhi eRaksha Hackathon.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team">
+        <h2>👤 Team</h2>
+        <div class="card">
+            <h3 style="color: var(--accent-primary); margin-bottom: 0.5rem;">Ansh Saraswat</h3>
+            <p><strong>Founder & Developer</strong></p>
+            <br>
+            <p style="color: var(--text-muted);"><strong>Collaborators:</strong> Hackathon peers and community contributors.</p>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact">
+        <h2>📬 Contact Us</h2>
+        <p style="color: var(--text-muted); margin-top: 1rem;">Get in touch for partnerships, questions, or to request access.</p>
+        <a href="mailto:ansh@anshsaraswat.dev" class="contact-email">📧 ansh@anshsaraswat.dev</a>
+        <p style="color: #334155; margin-top: 3rem; font-size: 0.9rem;">&copy; 2026 Fraud Shield. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
